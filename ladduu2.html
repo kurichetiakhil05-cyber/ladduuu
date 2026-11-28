@@ -1,0 +1,631 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naa Muddulaa Pellam ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: #f5eadc;
+    color: #49302d;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+:root {
+    --paper: #fff9ef;
+    --wine: #813b4b;
+    --rose: #c47c83;
+    --gold: #b58b55;
+    --ink: #503b36;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .25;
+    background-image: radial-gradient(#a17b5b 0.6px, transparent 0.6px);
+    background-size: 12px 12px;
+    z-index: 5;
+}
+
+#opening {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at center, #fff8ee 0%, #f1dfd0 100%);
+}
+
+.envelope-area {
+    max-width: 500px;
+    width: 100%;
+    animation: rise 1.2s ease;
+}
+
+.top-label {
+    letter-spacing: 5px;
+    font-size: 14px;
+    color: var(--gold);
+    margin-bottom: 35px;
+}
+
+.envelope {
+    position: relative;
+    background: #a65365;
+    height: 220px;
+    max-width: 340px;
+    margin: auto;
+    border-radius: 5px;
+    box-shadow: 0 20px 50px #743d4233;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 170px solid transparent;
+    border-right: 170px solid transparent;
+    border-top: 125px solid #bd7580;
+    z-index: 2;
+}
+
+.envelope::after {
+    content: "♥";
+    position: absolute;
+    z-index: 3;
+    color: #fff4e8;
+    font-size: 35px;
+    top: 95px;
+}
+
+.envelope-text {
+    position: absolute;
+    z-index: 1;
+    color: white;
+    font-family: 'Dancing Script', cursive;
+    font-size: 30px;
+    bottom: 30px;
+}
+
+.open-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(38px, 7vw, 58px);
+    color: var(--wine);
+    margin-top: 40px;
+}
+
+.open-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #92736a;
+    margin: 15px 0 30px;
+    font-size: 16px;
+}
+
+.open-btn {
+    padding: 15px 35px;
+    background: var(--wine);
+    color: white;
+    border: none;
+    border-radius: 3px;
+    letter-spacing: 2px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.open-btn:hover {
+    background: #a55268;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #813b4b44;
+}
+
+/* MAIN */
+
+#main {
+    display: none;
+    max-width: 850px;
+    width: 90%;
+    margin: auto;
+    padding: 65px 0;
+    animation: rise 1s ease;
+}
+
+.main-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.main-heading .mini {
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 4px;
+}
+
+.main-heading h1 {
+    font-family: 'Dancing Script', cursive;
+    color: var(--wine);
+    font-size: clamp(43px, 8vw, 70px);
+    font-weight: 600;
+    margin: 18px 0;
+}
+
+.main-heading p {
+    color: #98766c;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+}
+
+.ornament {
+    color: var(--rose);
+    font-size: 25px;
+    margin-top: 25px;
+}
+
+/* LETTER PAGES */
+
+.letter {
+    background: var(--paper);
+    position: relative;
+    padding: 42px 45px;
+    margin-bottom: 35px;
+    border: 1px solid #e6d1ba;
+    box-shadow: 0 8px 25px #76543b13;
+    transition: .35s;
+}
+
+.letter:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px #76543b20;
+}
+
+.letter::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    border: 1px solid #ead8c7;
+    pointer-events: none;
+}
+
+.number {
+    font-family: 'Dancing Script', cursive;
+    font-size: 22px;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.letter h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--wine);
+    font-size: 25px;
+    font-weight: 500;
+    margin-bottom: 22px;
+    position: relative;
+}
+
+.letter h2::after {
+    content: "";
+    display: block;
+    width: 45px;
+    height: 1px;
+    background: var(--gold);
+    margin-top: 13px;
+}
+
+.letter p {
+    font-size: 14px;
+    line-height: 2.15;
+    color: var(--ink);
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.letter .emoji {
+    text-align: right;
+    font-size: 23px;
+    margin-top: 15px;
+}
+
+.quote {
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 29px;
+    color: var(--rose);
+    padding: 20px;
+}
+
+/* FINAL LETTER */
+
+.final-letter {
+    background: #823e50;
+    color: #fff5ec;
+    border: 1px solid #b98272;
+    padding: 55px 40px;
+    text-align: center;
+    box-shadow: 0 15px 35px #713b4033;
+}
+
+.final-letter::before {
+    border-color: #d4a69b66;
+}
+
+.final-letter h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 40px;
+    color: #ffded4;
+    margin-bottom: 30px;
+}
+
+.final-letter h2::after {
+    background: #d6b58c;
+    margin: 15px auto;
+}
+
+.final-letter p {
+    color: #fff0e9;
+    line-height: 2.2;
+}
+
+.final-heart {
+    font-size: 30px;
+    margin-top: 20px;
+}
+
+.signature {
+    text-align: center;
+    padding: 55px 15px;
+}
+
+.signature h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(34px, 7vw, 52px);
+    color: var(--wine);
+    line-height: 1.5;
+}
+
+.signature p {
+    color: #98766c;
+    font-size: 16px;
+    margin-top: 17px;
+}
+
+.reveal-btn {
+    margin-top: 30px;
+    background: transparent;
+    border: 1px solid var(--wine);
+    color: var(--wine);
+    padding: 14px 28px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.reveal-btn:hover {
+    background: var(--wine);
+    color: white;
+}
+
+.hidden-message {
+    display: none;
+    margin-top: 35px;
+    padding: 25px 10px;
+    background: #fff9ef;
+    border: 1px dashed #bd8990;
+    animation: rise .8s ease;
+}
+
+.hidden-message p {
+    font-family: 'Dancing Script', cursive;
+    color: var(--wine);
+    font-size: 25px;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    color: #a58a7a;
+    letter-spacing: 3px;
+    font-size: 16px;
+    padding: 35px 10px;
+}
+
+/* ANIMATION */
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:600px) {
+    .letter {
+        padding: 35px 25px;
+    }
+
+    .letter h2 {
+        font-size: 22px;
+    }
+
+    .letter p {
+        font-size: 13px;
+    }
+
+    .final-letter {
+        padding: 45px 25px;
+    }
+
+    .envelope {
+        height: 190px;
+    }
+
+    .envelope::before {
+        border-left-width: 150px;
+        border-right-width: 150px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING ENVELOPE -->
+
+<section id="opening">
+    <div class="envelope-area">
+
+        <div class="top-label">
+            A LETTER FROM MY HEART ❣️
+        </div>
+
+        <div class="envelope">
+            <div class="envelope-text">
+                To My Pellam...💗
+            </div>
+        </div>
+
+        <h1 class="open-title">
+            Naa Muddulaa Pellama ❤️
+        </h1>
+
+        <p class="open-subtitle">
+            Some feelings deserve to be written...
+        </p>
+
+        <button class="open-btn" onclick="openLetter()">
+            OPEN MY LETTER ♡
+        </button>
+
+    </div>
+</section>
+
+
+<!-- MAIN CONTENT -->
+
+<main id="main">
+
+    <header class="main-heading">
+        <div class="mini">A LITTLE PIECE OF MY HEART</div>
+
+        <h1>For My Muddulaa Pellam..❤️</h1>
+
+        <p>Idi yenduku rastunnano nake telidu... But chaduvu.. 💗</p>
+
+        <div class="ornament">♡ ❀ ♡</div>
+        <div style="margin-top:15px">😉💖💗</div>
+    </header>
+
+
+    <section class="letter">
+        <div class="number">01 · My feelings</div>
+
+        <h2>Nuvvu Naaku Enta Istamo Telsa...</h2>
+
+        <p>
+        Ninnu entha love chestunnano maatallo cheppadam aite konchem kastame pellam... Nee navvu, nee maatlu, nee allarii... Ivanni naaku chaala istammm...
+        </p>
+
+        <div class="emoji">🫠🥺</div>
+    </section>
+
+
+    <div class="quote">"Some people make our world beautiful..."</div>
+
+
+    <section class="letter">
+        <div class="number">02 · Missing you</div>
+
+        <h2>Nuvvu Lenappudu...</h2>
+
+        <p>
+        Nuvvu naatho lenappudu yela untundo telsa school lo pillodni valla amma vadilesi intiki vellipothe yela untadi telsa ala untundi...😢 malli yeppudu ochestav anipisthundi. Roju antha em chesthunnavo, ela unnave ani alochisthu unta. Neetho maatladalani anipisthundi. Nuvvu online lo lenappudu anta yenta miss avutanooo telsaa....
+        </p>
+
+        <p>
+        Appude anipistundi okkosari, nee absence kuda nee importance ento gurthu chesthundi. ❤️
+        </p>
+
+        <div class="emoji">🥰</div>
+    </section>
+
+
+    <section class="letter">
+        <div class="number">03 · Happiness</div>
+
+        <h2>Nuvvu Naatho Unnapudu...</h2>
+
+        <p>
+        Nuvvu naatho matadutunanta varaku naaku vere happiness avasaram ledhu.... Nee tho maatladuthunte yeppudu yeppudu kalustanoooo ... ani tega alochistanu
+        </p>
+
+        <p>
+        Nuvvu navvithe naaku chala istam Nuvvu tidtav chusava appudu appudu yedo oka happiness telsa ala tidtunte Nee pakkana yeppudu pic digutamo yeppudu nee hand pattukuntano... aa roju kosam chala wait chestunnaa... ❤️
+        </p>
+
+        <div class="emoji">🙈❤️</div>
+    </section>
+
+
+    <div class="quote">"And then there are words that feel like magic..."</div>
+
+
+    <section class="letter">
+        <div class="number">04 · My favourite words</div>
+
+        <h2>"Mogudu Garu" Ani Pilichinappudu...</h2>
+
+        <p>
+        Pellam.. nuvvu nannu "Mogudu Garu" ani pilichinappudu vacche aa feeling maatallo cheppalenu. Galloo telipotunattu untundi telsa...😩
+        </p>
+
+        <p>
+        Aa rendu padalu vinna prathisari teliyakundane naa face meeda smile vasthundi. Konchem siggu, chaala santosham, inka cheppaleni anandam ochestundi.
+        </p>
+
+        <p>
+        Nuvvu ala pilavadam naaku entha ishtamo telsaa.. 🙈
+        </p>
+
+        <div class="emoji">🙈🫂</div>
+    </section>
+
+
+    <section class="letter">
+        <div class="number">05 · Your place</div>
+
+        <h2>Naa Life Lo Nee Place...</h2>
+
+        <p>
+        Nuvvu naa life loki vachinappati nunchi konni chinna chinna moments kuda chaala beautiful ga maarayi.
+        </p>
+
+        <p>
+        Naa happiness lo nee share undhi. Naa roju lo neetho maatlade aa konni nimishalu naaku chaala precious.
+        </p>
+
+        <p>
+        Nuvvu eppudu ilage navvuthu undali. Nee happiness naaku chaala important. ❤️
+        </p>
+    </section>
+
+
+    <section class="letter final-letter">
+        <div class="number" style="color:#e9c4a7">
+            06 · From the bottom of my heart
+        </div>
+
+        <h2>Pellamm... Oka Chinna Maata ❤️</h2>
+
+        <p>
+        Nuvvu naaku just oka person kaadhu. Naa mottam life lo oka chala important part.
+        </p>
+
+        <p>
+        Nuvvu lenappudu miss ayye person vi, nuvvu unnapudu happy ga feel ayye reason vi, "Mogudu Garu" ani pilichi naa face meeda smile theppinche special person vi.
+        </p>
+
+        <p>
+        Nuvvu naa life lo undadam naaku nijanga chalaa happyy ga undii....
+        </p>
+
+        <p>
+        Love you so much Pellam... naa life lo ochinanduku. ❤️
+        </p>
+
+        <div class="final-heart">♡ ♡ ♡</div>
+    </section>
+
+
+    <!-- ENDING -->
+
+    <section class="signature">
+
+        <h2>
+        I LOVE YOU SOO MUCHH<br>
+        NAA MUDDULAA PELLAMAA 😘💖❤️
+        </h2>
+
+        <p>Eppatiki Nee Smile Ilaage Undaali! 🥹</p>
+
+        <p>Life long manam iddaram ilage undalii! ❤️‍🩹</p>
+
+        <p>Nuvvu Naaku Chaala Chaala Special! 💗</p>
+
+        <button class="reveal-btn" onclick="revealLove()">
+            Idi kuda click chesi Choodu ❤️
+        </button>
+
+        <div class="hidden-message" id="hiddenMessage">
+            <p>
+            I miss youu soo muchh pellamm... 😢❤️
+            </p>
+
+            <p>
+            Ummmmmmmmmmmmaaaaaaaaaahhhhhhhhhhhhhhh ..... 💋💋💋💋💋💋💋💋💋
+            </p>
+        </div>
+
+    </section>
+
+    <footer>
+         WRITTEN WITH LOVE ❤️ · FOREVER YOURS MOGUDU GAARUU.. 🙈♾️💞
+    </footer>
+
+</main>
+
+
+<script>
+function openLetter() {
+    document.getElementById("opening").style.display = "none";
+
+    document.getElementById("main").style.display = "block";
+
+    window.scrollTo(0, 0);
+}
+
+function revealLove() {
+    const message = document.getElementById("hiddenMessage");
+
+    message.style.display = "block";
+
+    message.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+</script>
+
+</body>
+</html>
